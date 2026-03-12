@@ -93,8 +93,10 @@
     c.innerHTML = items.map(p => `
       <div class="col-12 col-md-6 col-lg-4">
         <div class="product-card" style="position:relative;">
-          <div class="img-placeholder">${imgContent(p.image_url, 'Shorts ' + p.name)}</div>
-          ${p.agotado ? '<div class="badge-no-disponible">No Disponible</div>' : ''}
+          <div class="img-placeholder">
+            ${imgContent(p.image_url, 'Shorts ' + p.name)}
+            ${p.agotado ? '<div class="badge-agotada">Agotado</div>' : ''}
+          </div>
           <div class="card-body">
             <div class="category-label">Shorts</div>
             <h5>${p.name}</h5>
@@ -118,7 +120,7 @@
         <div class="rashguard-card">
           <div class="img-placeholder" style="position:relative;">
             ${imgContent(p.image_url, 'Rashguard ' + p.name)}
-            ${p.agotado ? '<div class="badge-no-disponible">No Disponible</div>' : ''}
+            ${p.agotado ? '<div class="badge-agotada">Agotado</div>' : ''}
           </div>
           <div class="card-body">
             <div class="category-label">Rashguard</div>
