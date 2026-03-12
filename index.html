@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skill Issue — Hecho para el Grappler Promedio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700;900&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --neon: #C8FF00;
+      --neon-dark: #a8d600;
+      --dark: #0a0a0a;
+      --dark-card: #141414;
+      --dark-card-hover: #1a1a1a;
+      --orange: #e87a20;
+      --grey-text: #999;
+      --white: #f0f0f0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--dark);
+      color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ========== NAVBAR ========== */
+    .navbar-skill {
+      background-color: var(--neon);
+      padding: 0.6rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .navbar-skill .brand-logo {
+      width: 32px;
+      height: 32px;
+      background: var(--dark);
+      clip-path: polygon(15% 0%, 100% 0%, 85% 100%, 0% 100%);
+      flex-shrink: 0;
+    }
+
+    .navbar-skill .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .navbar-skill .nav-links a {
+      color: var(--dark);
+      text-decoration: none;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      transition: background 0.25s, color 0.25s;
+      background: transparent;
+    }
+
+    .navbar-skill .nav-links a:hover {
+      background: rgba(0,0,0,0.15);
+    }
+
+    .navbar-skill .nav-links a.active {
+      background: var(--dark);
+      color: var(--neon);
+    }
+
+    .navbar-toggler-skill {
+      display: none;
+      background: none;
+      border: 2px solid var(--dark);
+      color: var(--dark);
+      font-size: 1.4rem;
+      cursor: pointer;
+      padding: 0.2rem 0.6rem;
+      margin-left: auto;
+    }
+
+    @media (max-width: 576px) {
+      .navbar-toggler-skill {
+        display: block;
+      }
+      .navbar-skill .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 0.5rem;
+        padding-top: 0.5rem;
+      }
+      .navbar-skill .nav-links.open {
+        display: flex;
+      }
+      .navbar-skill {
+        flex-wrap: wrap;
+      }
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+      z-index: 0;
+    }
+
+    .hero-img-placeholder {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(to left, rgba(30,30,30,0.9), transparent),
+                  repeating-linear-gradient(45deg, #1a1a1a, #1a1a1a 10px, #1e1e1e 10px, #1e1e1e 20px);
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-img-placeholder span {
+      color: #333;
+      font-size: 1rem;
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    /* Para reemplazar con imagen real:
+       .hero-img-placeholder {
+         background: url('tu-imagen-hero.jpg') center/cover no-repeat;
+       }
+    */
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 3rem 2rem;
+      max-width: 700px;
+    }
+
+    .hero-content h1 {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 900;
+      font-size: clamp(4rem, 10vw, 9rem);
+      color: var(--neon);
+      line-height: 0.9;
+      font-style: italic;
+      text-transform: uppercase;
+      letter-spacing: -2px;
+      text-shadow: 0 0 60px rgba(200, 255, 0, 0.15);
+    }
+
+    .hero-content p {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1rem, 2vw, 1.4rem);
+      color: var(--grey-text);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-top: 1rem;
+    }
+
+    .hero-cta {
+      margin-top: 2rem;
+      display: inline-block;
+      padding: 0.8rem 2.5rem;
+      background: var(--neon);
+      color: var(--dark);
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      text-decoration: none;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+      border: 2px solid var(--neon);
+    }
+
+    .hero-cta:hover {
+      background: transparent;
+      color: var(--neon);
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        min-height: 70vh;
+      }
+      .hero-img-placeholder {
+        width: 100%;
+        opacity: 0.3;
+      }
+    }
+
+    /* ========== SECTION TITLES ========== */
+    .section-title {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      letter-spacing: -1px;
+    }
+
+    .section-title .accent {
+      color: var(--neon);
+    }
+
+    .section-title .orange {
+      color: var(--orange);
+    }
+
+    /* ========== KIT SECTION ========== */
+    .kit-section {
+      padding: 4rem 0;
+      border-bottom: 1px solid #222;
+    }
+
+    .kit-card {
+      background: var(--dark-card);
+      border: 1px solid #222;
+      padding: 1.5rem;
+      text-align: center;
+      transition: transform 0.3s, border-color 0.3s;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kit-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--neon);
+    }
+
+    .kit-card .img-placeholder {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: linear-gradient(145deg, #1a1a1a, #222);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .kit-card .img-placeholder span {
+      color: #444;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .kit-card .badge-agotada {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #e53e3e;
+      color: white;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 0.3rem 0.7rem;
+      text-transform: uppercase;
+      transform: rotate(-5deg);
+    }
+
+    .kit-card h5 {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .kit-card .kit-price {
+      color: var(--neon);
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .kit-card .kit-price-old {
+      color: #666;
+      text-decoration: line-through;
+      font-size: 0.9rem;
+      margin-right: 0.5rem;
+    }
+
+    .kit-card .sizes {
+      margin-top: 0.6rem;
+      font-size: 0.85rem;
+      color: var(--grey-text);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .kit-card .sizes strong {
+      color: var(--white);
+    }
+
+    /* ========== BANDOLERA / BANDITO ========== */
+    .bandito-section {
+      padding: 4rem 0;
+      border-bottom: 1px solid #222;
+      overflow: hidden;
+    }
+
+    .bandito-title {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 900;
+      font-size: clamp(3rem, 8vw, 6rem);
+      text-transform: uppercase;
+      letter-spacing: -2px;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .bandolera-card {
+      background: var(--dark-card);
+      border: 1px solid #222;
+      padding: 1.2rem;
+      text-align: center;
+      transition: transform 0.3s, border-color 0.3s;
+      height: 100%;
+    }
+
+    .bandolera-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--orange);
+    }
+
+    .bandolera-card .img-placeholder {
+      width: 100%;
+      aspect-ratio: 1;
+      background: linear-gradient(145deg, #1c1c1c, #252525);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .bandolera-card .img-placeholder span {
+      color: #444;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .bandolera-card h5 {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--orange);
+    }
+
+    .bandolera-card .price {
+      color: var(--neon);
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    /* ========== SHORTS SECTION ========== */
+    .shorts-section {
+      padding: 4rem 0;
+      border-bottom: 1px solid #222;
+    }
+
+    .product-card {
+      background: var(--dark-card);
+      border: 1px solid #222;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+      height: 100%;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--neon);
+    }
+
+    .product-card .img-placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: linear-gradient(145deg, #1a1a1a, #222);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-card .img-placeholder span {
+      color: #444;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .product-card .card-body {
+      padding: 1.2rem;
+    }
+
+    .product-card .category-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--grey-text);
+      margin-bottom: 0.2rem;
+    }
+
+    .product-card h5 {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-card .price {
+      color: var(--neon);
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .product-card .price-old {
+      color: #666;
+      text-decoration: line-through;
+      font-size: 0.85rem;
+      margin-right: 0.5rem;
+    }
+
+    .product-card .sizes {
+      margin-top: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--grey-text);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .product-card .sizes strong {
+      color: var(--white);
+    }
+
+    .product-card .badge-no-disponible {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-15deg);
+      background: rgba(232, 122, 32, 0.9);
+      color: white;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 900;
+      font-size: 1.2rem;
+      padding: 0.5rem 1.5rem;
+      text-transform: uppercase;
+      z-index: 2;
+      white-space: nowrap;
+    }
+
+    /* ========== RASHGUARDS ========== */
+    .rashguards-section {
+      padding: 4rem 0;
+      border-bottom: 1px solid #222;
+    }
+
+    .rashguard-card {
+      background: var(--dark-card);
+      border: 1px solid #222;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+      height: 100%;
+      position: relative;
+    }
+
+    .rashguard-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--neon);
+    }
+
+    .rashguard-card .img-placeholder {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: linear-gradient(145deg, #1a1a1a, #222);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .rashguard-card .img-placeholder span {
+      color: #444;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .rashguard-card .card-body {
+      padding: 1.2rem;
+    }
+
+    .rashguard-card .category-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--grey-text);
+    }
+
+    .rashguard-card h5 {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 1.3rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .rashguard-card .price {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--neon);
+    }
+
+    .rashguard-card .sizes {
+      margin-top: 0.4rem;
+      font-size: 0.8rem;
+      color: var(--grey-text);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ========== MANIFIESTO ========== */
+    .manifesto-section {
+      padding: 5rem 0;
+      background: linear-gradient(180deg, var(--dark) 0%, #111 50%, var(--dark) 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .manifesto-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(200,255,0,0.05) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .manifesto-logo {
+      width: 50px;
+      height: 50px;
+      background: var(--neon);
+      clip-path: polygon(15% 0%, 100% 0%, 85% 100%, 0% 100%);
+      margin: 0 auto 1.5rem;
+    }
+
+    .manifesto-brand {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 900;
+      font-size: 2rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 1.5rem;
+    }
+
+    .manifesto-text {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      text-transform: uppercase;
+      line-height: 1.6;
+      max-width: 600px;
+      margin: 0 auto;
+      color: var(--grey-text);
+    }
+
+    .manifesto-text strong {
+      color: var(--white);
+      display: block;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      margin-top: 0.5rem;
+    }
+
+    .manifesto-text .highlight {
+      color: var(--neon);
+      font-weight: 900;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      display: block;
+      margin-top: 0.5rem;
+      text-shadow: 0 0 40px rgba(200,255,0,0.2);
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: #050505;
+      padding: 2.5rem 0;
+      border-top: 2px solid var(--neon);
+    }
+
+    footer .footer-brand {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 900;
+      font-size: 1.3rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--neon);
+    }
+
+    footer .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    footer .footer-links a {
+      color: var(--grey-text);
+      text-decoration: none;
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      transition: color 0.2s;
+    }
+
+    footer .footer-links a:hover {
+      color: var(--neon);
+    }
+
+    footer .social-icons {
+      display: flex;
+      gap: 1rem;
+    }
+
+    footer .social-icons a {
+      width: 36px;
+      height: 36px;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--grey-text);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+
+    footer .social-icons a:hover {
+      border-color: var(--neon);
+      color: var(--neon);
+    }
+
+    footer .copyright {
+      color: #555;
+      font-size: 0.8rem;
+      margin-top: 1.5rem;
+    }
+
+    /* ========== UTILITIES ========== */
+    .divider-neon {
+      height: 3px;
+      background: var(--neon);
+      border: none;
+      margin: 0;
+    }
+
+    /* Smooth scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Card image - when replacing placeholders with real images */
+    /* 
+      .img-placeholder {
+        background: url('your-image.jpg') center/cover no-repeat !important;
+      }
+      .img-placeholder span { display: none; }
+    */
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar-skill" id="navbar">
+    <div class="brand-logo"></div>
+    <button class="navbar-toggler-skill">&#9776;</button>
+    <ul class="nav-links">
+      <li><a href="#kits">Conjuntos</a></li>
+      <li><a href="#bandoleras">Bandoleras</a></li>
+      <li><a href="#shorts">Shorts</a></li>
+      <li><a href="#rashguards">Rashguards</a></li>
+    </ul>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-img-placeholder">
+      <!-- Reemplazar con: <img src="hero.jpg" alt="Hero" style="width:100%;height:100%;object-fit:cover;"> -->
+      <span>Imagen Hero — 1400×800</span>
+    </div>
+    <div class="hero-content container">
+      <h1>Skill<br>Issue</h1>
+      <p>Hecho para el grappler promedio</p>
+      <a href="#kits" class="hero-cta">Ver Productos</a>
+    </div>
+  </section>
+
+  <!-- ========== KITS ========== -->
+  <hr class="divider-neon">
+  <section class="kit-section" id="kits">
+    <div class="container">
+      <h2 class="section-title mb-4">Llevate tu <span class="accent">Kit</span></h2>
+      <div class="row g-4" id="kits-grid">
+        <!-- Renderizado por script.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BANDOLERAS / BANDITO ========== -->
+  <section class="bandito-section" id="bandoleras">
+    <div class="container">
+      <h2 class="bandito-title">Bandito</h2>
+      <div class="row justify-content-center g-4" id="bandoleras-grid">
+        <!-- Renderizado por script.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SHORTS ========== -->
+  <section class="shorts-section" id="shorts">
+    <div class="container">
+      <h2 class="section-title mb-4"><span class="accent">Shorts</span></h2>
+      <div class="row g-4" id="shorts-grid">
+        <!-- Renderizado por script.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== RASHGUARDS ========== -->
+  <section class="rashguards-section" id="rashguards">
+    <div class="container">
+      <h2 class="section-title mb-4"><span class="accent">Rashguards</span></h2>
+      <div class="row g-4" id="rashguards-grid">
+        <!-- Renderizado por script.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MANIFIESTO ========== -->
+  <section class="manifesto-section">
+    <div class="container">
+      <div class="manifesto-logo"></div>
+      <div class="manifesto-brand">Skill Issue</div>
+      <div class="manifesto-text">
+        No es solo una moda<br>
+        <strong>Es una mentalidad</strong>
+        <span class="highlight">No competimos<br>Dominamos</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="container">
+      <div class="row align-items-center gy-3">
+        <div class="col-12 col-md-4">
+          <div class="footer-brand">⬡ Skill Issue</div>
+        </div>
+        <div class="col-12 col-md-4">
+          <ul class="footer-links justify-content-md-center">
+            <li><a href="#kits">Conjuntos</a></li>
+            <li><a href="#bandoleras">Bandoleras</a></li>
+            <li><a href="#shorts">Shorts</a></li>
+            <li><a href="#rashguards">Rashguards</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-md-4 d-flex justify-content-md-end">
+          <div class="social-icons">
+            <a href="https://www.instagram.com/craigjonesbjj/" title="Instagram" target="_blank">IG</a>
+            <a href="#" title="TikTok">TK</a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright text-center">
+        &copy; 2025 Skill Issue. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Skill Issue</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700;900&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --neon: #C8FF00;
+      --dark: #0a0a0a;
+      --dark-card: #141414;
+      --orange: #e87a20;
+      --grey-text: #999;
+      --white: #f0f0f0;
+      --red: #e53e3e;
+      --green: #4ade80;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background: var(--dark);
+      color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ========== LOGIN ========== */
+    #login-screen {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+    .login-box {
+      width: 100%;
+      max-width: 380px;
+      background: #111;
+      border: 1px solid #2a2a2a;
+      border-top: 3px solid var(--neon);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+    .login-logo {
+      width: 48px; height: 48px;
+      background: var(--neon);
+      clip-path: polygon(15% 0%, 100% 0%, 85% 100%, 0% 100%);
+      margin: 0 auto 1.5rem;
+    }
+    .login-box h1 {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 900;
+      font-size: 1.6rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 0.3rem;
+    }
+    .login-box .subtitle {
+      color: #555;
+      font-size: 0.85rem;
+      margin-bottom: 2rem;
+    }
+
+    /* ========== SHARED FORM ELEMENTS ========== */
+    .field {
+      text-align: left;
+      margin-bottom: 1rem;
+    }
+    .field label {
+      display: block;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #777;
+      margin-bottom: 0.35rem;
+    }
+    .field input[type="text"],
+    .field input[type="password"],
+    .field input[type="number"],
+    .field select {
+      width: 100%;
+      padding: 0.6rem 0.85rem;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .field input:focus, .field select:focus {
+      border-color: var(--neon);
+    }
+    .check-field label {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      font-size: 0.85rem;
+      color: #ccc;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .check-field input[type="checkbox"] {
+      width: 18px; height: 18px;
+      accent-color: var(--neon);
+      cursor: pointer;
+    }
+
+    .btn-primary-neon {
+      display: inline-block;
+      width: 100%;
+      padding: 0.7rem 1.5rem;
+      background: var(--neon);
+      color: var(--dark);
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: 2px solid var(--neon);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-primary-neon:hover {
+      background: transparent;
+      color: var(--neon);
+    }
+    .btn-ghost {
+      display: inline-block;
+      padding: 0.45rem 1rem;
+      background: transparent;
+      color: #666;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: 1px solid #333;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-ghost:hover {
+      border-color: var(--neon);
+      color: var(--neon);
+    }
+    .btn-edit {
+      background: transparent;
+      color: var(--neon);
+      border: 1px solid var(--neon);
+      padding: 0.3rem 0.7rem;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-edit:hover { background: var(--neon); color: var(--dark); }
+    .btn-danger {
+      background: transparent;
+      color: var(--red);
+      border: 1px solid var(--red);
+      padding: 0.3rem 0.7rem;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-danger:hover { background: var(--red); color: #fff; }
+
+    .error-msg {
+      color: var(--red);
+      font-size: 0.85rem;
+      min-height: 1.2rem;
+      margin: 0.3rem 0;
+      text-align: center;
+    }
+
+    /* ========== DASHBOARD ========== */
+    #dashboard { display: none; }
+
+    .dash-header {
+      background: #111;
+      border-bottom: 1px solid #222;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .dash-header h1 {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 900;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .dash-header h1 span { color: var(--neon); }
+
+    .dash-tabs {
+      display: flex;
+      border-bottom: 1px solid #222;
+      background: #0e0e0e;
+    }
+    .dash-tab {
+      flex: 1;
+      padding: 0.75rem;
+      background: transparent;
+      border: none;
+      color: #555;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border-bottom: 2px solid transparent;
+    }
+    .dash-tab:hover { color: #aaa; }
+    .dash-tab.active {
+      color: var(--neon);
+      border-bottom-color: var(--neon);
+    }
+
+    .tab-content { padding: 1.5rem; max-width: 900px; margin: 0 auto; }
+
+    /* Filter */
+    .filter-row { margin-bottom: 1rem; }
+    .filter-row select {
+      padding: 0.45rem 0.7rem;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.9rem;
+    }
+
+    /* Product rows */
+    .product-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.75rem 1rem;
+      background: #1a1a1a;
+      border: 1px solid #222;
+      margin-bottom: 0.5rem;
+      transition: border-color 0.2s;
+      flex-wrap: wrap;
+    }
+    .product-row:hover { border-color: #444; }
+    .prod-info { flex: 1; min-width: 140px; }
+    .prod-info .name {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      text-transform: uppercase;
+    }
+    .prod-info .cat {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #555;
+    }
+    .prod-price {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      color: var(--neon);
+      font-size: 0.95rem;
+      min-width: 110px;
+    }
+    .prod-badge {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 0.2rem 0.6rem;
+      min-width: 75px;
+      text-align: center;
+    }
+    .badge-stock { color: var(--green); border: 1px solid var(--green); }
+    .badge-out { color: var(--red); border: 1px solid var(--red); background: rgba(229,62,62,0.08); }
+    .prod-actions { display: flex; gap: 0.4rem; }
+
+    /* Form card */
+    .form-card {
+      max-width: 500px;
+      background: #111;
+      border: 1px solid #222;
+      padding: 2rem;
+    }
+    .form-card h3 {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 900;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1.2rem;
+      color: var(--white);
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 480px) { .row-2 { grid-template-columns: 1fr; } }
+
+    /* Edit overlay */
+    #edit-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    #edit-overlay.open { display: flex; }
+    .edit-card {
+      width: 100%;
+      max-width: 500px;
+      background: #111;
+      border: 1px solid #2a2a2a;
+      border-top: 3px solid var(--neon);
+      padding: 2rem;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .edit-actions {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+    .edit-actions .btn-primary-neon { flex: 1; }
+
+    /* Empty */
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: #444;
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Toast */
+    .toast-msg {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--neon);
+      color: var(--dark);
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 0.7rem 1.3rem;
+      z-index: 99999;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s;
+    }
+    .toast-msg.show { transform: translateY(0); opacity: 1; }
+
+    /* Loading spinner */
+    .spinner {
+      display: inline-block;
+      width: 20px; height: 20px;
+      border: 2px solid #333;
+      border-top-color: var(--neon);
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      vertical-align: middle;
+      margin-right: 0.5rem;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <!-- ========== LOGIN SCREEN ========== -->
+  <div id="login-screen">
+    <div class="login-box">
+      <div class="login-logo"></div>
+      <h1>Admin Panel</h1>
+      <p class="subtitle">Ingresá tus credenciales para continuar</p>
+      <div class="field">
+        <label>Usuario</label>
+        <input type="text" id="login-user" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label>Contraseña</label>
+        <input type="password" id="login-pass">
+      </div>
+      <div id="login-error" class="error-msg"></div>
+      <button id="login-btn" class="btn-primary-neon" style="margin-top:0.5rem;">Ingresar</button>
+    </div>
+  </div>
+
+  <!-- ========== DASHBOARD ========== -->
+  <div id="dashboard">
+    <!-- Header -->
+    <div class="dash-header">
+      <h1>⬡ Skill Issue <span>Admin</span></h1>
+      <button id="logout-btn" class="btn-ghost">Cerrar sesión</button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="dash-tabs">
+      <button class="dash-tab active" data-tab="products">Productos</button>
+      <button class="dash-tab" data-tab="add">+ Agregar</button>
+    </div>
+
+    <!-- Tab: Products -->
+    <div id="tab-products" class="tab-content">
+      <div class="filter-row">
+        <select id="filter-cat">
+          <option value="all">Todas las categorías</option>
+          <option value="kit">Kits / Conjuntos</option>
+          <option value="bandolera">Bandoleras</option>
+          <option value="short">Shorts</option>
+          <option value="rashguard">Rashguards</option>
+        </select>
+      </div>
+      <div id="products-list"></div>
+    </div>
+
+    <!-- Tab: Add -->
+    <div id="tab-add" class="tab-content" style="display:none;">
+      <div class="form-card">
+        <h3>Nuevo Producto</h3>
+        <div class="field">
+          <label>Nombre</label>
+          <input type="text" id="add-name" placeholder="Ej: Thin Ice">
+        </div>
+        <div class="field">
+          <label>Categoría</label>
+          <select id="add-category">
+            <option value="kit">Kit / Conjunto</option>
+            <option value="bandolera">Bandolera</option>
+            <option value="short">Short</option>
+            <option value="rashguard">Rashguard</option>
+          </select>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Precio (ARS)</label>
+            <input type="number" id="add-price" placeholder="40000">
+          </div>
+          <div class="field">
+            <label>Precio anterior (opcional)</label>
+            <input type="number" id="add-oldprice" placeholder="50000">
+          </div>
+        </div>
+        <div class="field">
+          <label>Talles (separados por espacio)</label>
+          <input type="text" id="add-sizes" placeholder="S M L XL">
+        </div>
+        <div class="field check-field">
+          <label>
+            <input type="checkbox" id="add-agotado">
+            Producto agotado
+          </label>
+        </div>
+        <div id="add-error" class="error-msg"></div>
+        <button id="add-btn" class="btn-primary-neon">Agregar Producto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== EDIT OVERLAY ========== -->
+  <div id="edit-overlay">
+    <div class="edit-card">
+      <h3 style="font-family:'Oswald',sans-serif;font-weight:900;font-size:1.2rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:1.2rem;">Editar Producto</h3>
+      <input type="hidden" id="edit-id">
+      <div class="field">
+        <label>Nombre</label>
+        <input type="text" id="edit-name">
+      </div>
+      <div class="field">
+        <label>Categoría</label>
+        <select id="edit-category">
+          <option value="kit">Kit / Conjunto</option>
+          <option value="bandolera">Bandolera</option>
+          <option value="short">Short</option>
+          <option value="rashguard">Rashguard</option>
+        </select>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>Precio (ARS)</label>
+          <input type="number" id="edit-price">
+        </div>
+        <div class="field">
+          <label>Precio anterior</label>
+          <input type="number" id="edit-oldprice">
+        </div>
+      </div>
+      <div class="field">
+        <label>Talles</label>
+        <input type="text" id="edit-sizes">
+      </div>
+      <div class="field check-field">
+        <label>
+          <input type="checkbox" id="edit-agotado">
+          Producto agotado
+        </label>
+      </div>
+      <div id="edit-error" class="error-msg"></div>
+      <div class="edit-actions">
+        <button id="edit-save" class="btn-primary-neon">Guardar</button>
+        <button id="edit-cancel" class="btn-ghost">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== TOAST ========== -->
+  <div id="toast" class="toast-msg"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    // ─── Config ──────────────────────────────────────────────
+    const SUPABASE_URL = 'https://nunxiswgihosapxmxjvg.supabase.co';
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im51bnhpc3dnaWhvc2FweG14anZnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMzNDY5NzksImV4cCI6MjA4ODkyMjk3OX0.KY80Ht8k6cjejfui18A7Dc51PLfJ_IMnw43b2A1kI2I';
+    const ADMIN_USER = 'art123';
+    const ADMIN_PASS = 'art123';
+
+    const HEADERS = {
+      'apikey': SUPABASE_KEY,
+      'Authorization': 'Bearer ' + SUPABASE_KEY,
+      'Content-Type': 'application/json',
+      'Prefer': 'return=representation',
+    };
+
+    const CAT_LABELS = {
+      kit: 'Kit / Conjunto',
+      bandolera: 'Bandolera',
+      short: 'Short',
+      rashguard: 'Rashguard',
+    };
+
+    function fmtPrice(n) {
+      return '$' + Number(n).toLocaleString('es-AR') + ' ARS';
+    }
+
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    // ─── Supabase API ────────────────────────────────────────
+    async function apiGet() {
+      const res = await fetch(SUPABASE_URL + '/rest/v1/products?order=id.asc', { headers: HEADERS });
+      if (!res.ok) throw new Error('GET failed: ' + res.status);
+      return res.json();
+    }
+
+    async function apiInsert(product) {
+      const res = await fetch(SUPABASE_URL + '/rest/v1/products', {
+        method: 'POST',
+        headers: HEADERS,
+        body: JSON.stringify(product),
+      });
+      if (!res.ok) {
+        const err = await res.text();
+        throw new Error('INSERT failed: ' + err);
+      }
+      return res.json();
+    }
+
+    async function apiUpdate(id, data) {
+      const res = await fetch(SUPABASE_URL + '/rest/v1/products?id=eq.' + id, {
+        method: 'PATCH',
+        headers: HEADERS,
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) {
+        const err = await res.text();
+        throw new Error('UPDATE failed: ' + err);
+      }
+      return res.json();
+    }
+
+    async function apiDelete(id) {
+      const res = await fetch(SUPABASE_URL + '/rest/v1/products?id=eq.' + id, {
+        method: 'DELETE',
+        headers: HEADERS,
+      });
+      if (!res.ok) {
+        const err = await res.text();
+        throw new Error('DELETE failed: ' + err);
+      }
+    }
+
+    // ─── LOGIN ───────────────────────────────────────────────
+    const loginScreen = document.getElementById('login-screen');
+    const dashboard = document.getElementById('dashboard');
+
+    document.getElementById('login-btn').addEventListener('click', doLogin);
+    document.getElementById('login-pass').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+    document.getElementById('login-user').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('login-pass').focus(); });
+
+    function doLogin() {
+      const u = document.getElementById('login-user').value.trim();
+      const p = document.getElementById('login-pass').value;
+      const err = document.getElementById('login-error');
+
+      if (u === ADMIN_USER && p === ADMIN_PASS) {
+        err.textContent = '';
+        loginScreen.style.display = 'none';
+        dashboard.style.display = 'block';
+        loadProducts();
+      } else {
+        err.textContent = 'Usuario o contraseña incorrectos';
+        document.getElementById('login-pass').value = '';
+        document.getElementById('login-pass').focus();
+      }
+    }
+
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      dashboard.style.display = 'none';
+      loginScreen.style.display = 'flex';
+      document.getElementById('login-user').value = '';
+      document.getElementById('login-pass').value = '';
+      document.getElementById('login-error').textContent = '';
+    });
+
+    // Focus
+    document.getElementById('login-user').focus();
+
+    // ─── TABS ────────────────────────────────────────────────
+    document.querySelectorAll('.dash-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.dash-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const target = tab.dataset.tab;
+        document.getElementById('tab-products').style.display = target === 'products' ? 'block' : 'none';
+        document.getElementById('tab-add').style.display = target === 'add' ? 'block' : 'none';
+        if (target === 'products') loadProducts();
+      });
+    });
+
+    // ─── LOAD & RENDER PRODUCTS ──────────────────────────────
+    let allProducts = [];
+
+    async function loadProducts() {
+      const container = document.getElementById('products-list');
+      container.innerHTML = '<div class="empty-state"><span class="spinner"></span> Cargando...</div>';
+      try {
+        allProducts = await apiGet();
+        renderProducts();
+      } catch (e) {
+        container.innerHTML = '<div class="empty-state" style="color:var(--red);">Error al cargar productos</div>';
+        console.error(e);
+      }
+    }
+
+    function renderProducts() {
+      const filter = document.getElementById('filter-cat').value;
+      const list = filter === 'all' ? allProducts : allProducts.filter(p => p.category === filter);
+      const container = document.getElementById('products-list');
+
+      if (!list.length) {
+        container.innerHTML = '<div class="empty-state">No hay productos en esta categoría</div>';
+        return;
+      }
+
+      container.innerHTML = list.map(p => `
+        <div class="product-row">
+          <div class="prod-info">
+            <div class="name">${p.name}</div>
+            <div class="cat">${CAT_LABELS[p.category] || p.category}</div>
+          </div>
+          <div class="prod-price">
+            ${p.old_price ? '<span style="color:#555;text-decoration:line-through;font-size:0.8rem;margin-right:0.4rem;">' + fmtPrice(p.old_price) + '</span>' : ''}
+            ${fmtPrice(p.price)}
+          </div>
+          <div class="prod-badge ${p.agotado ? 'badge-out' : 'badge-stock'}">
+            ${p.agotado ? 'Agotado' : 'En Stock'}
+          </div>
+          <div class="prod-actions">
+            <button class="btn-edit" data-edit="${p.id}">Editar</button>
+            <button class="btn-danger" data-delete="${p.id}">Eliminar</button>
+          </div>
+        </div>
+      `).join('');
+
+      // Bind edit/delete
+      container.querySelectorAll('[data-edit]').forEach(btn => {
+        btn.addEventListener('click', () => openEdit(parseInt(btn.dataset.edit)));
+      });
+      container.querySelectorAll('[data-delete]').forEach(btn => {
+        btn.addEventListener('click', () => doDelete(parseInt(btn.dataset.delete)));
+      });
+    }
+
+    document.getElementById('filter-cat').addEventListener('change', renderProducts);
+
+    // ─── ADD PRODUCT ─────────────────────────────────────────
+    document.getElementById('add-btn').addEventListener('click', async () => {
+      const name = document.getElementById('add-name').value.trim();
+      const category = document.getElementById('add-category').value;
+      const price = parseInt(document.getElementById('add-price').value);
+      const old_price = document.getElementById('add-oldprice').value ? parseInt(document.getElementById('add-oldprice').value) : null;
+      const sizes = document.getElementById('add-sizes').value.trim();
+      const agotado = document.getElementById('add-agotado').checked;
+      const err = document.getElementById('add-error');
+
+      if (!name) { err.textContent = 'El nombre es obligatorio'; return; }
+      if (!price || price <= 0) { err.textContent = 'Ingresá un precio válido'; return; }
+      err.textContent = '';
+
+      const btn = document.getElementById('add-btn');
+      btn.disabled = true;
+      btn.textContent = 'Guardando...';
+
+      try {
+        await apiInsert({ name, category, price, old_price, sizes, agotado });
+        // Reset form
+        document.getElementById('add-name').value = '';
+        document.getElementById('add-price').value = '';
+        document.getElementById('add-oldprice').value = '';
+        document.getElementById('add-sizes').value = '';
+        document.getElementById('add-agotado').checked = false;
+        toast('Producto agregado');
+        // Switch to products tab
+        document.querySelectorAll('.dash-tab').forEach(t => t.classList.remove('active'));
+        document.querySelector('.dash-tab[data-tab="products"]').classList.add('active');
+        document.getElementById('tab-add').style.display = 'none';
+        document.getElementById('tab-products').style.display = 'block';
+        await loadProducts();
+      } catch (e) {
+        err.textContent = 'Error al guardar: ' + e.message;
+        console.error(e);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Agregar Producto';
+      }
+    });
+
+    // ─── DELETE ───────────────────────────────────────────────
+    async function doDelete(id) {
+      if (!confirm('¿Eliminar este producto?')) return;
+      try {
+        await apiDelete(id);
+        toast('Producto eliminado');
+        await loadProducts();
+      } catch (e) {
+        toast('Error al eliminar');
+        console.error(e);
+      }
+    }
+
+    // ─── EDIT ────────────────────────────────────────────────
+    const editOverlay = document.getElementById('edit-overlay');
+
+    function openEdit(id) {
+      const p = allProducts.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('edit-id').value = p.id;
+      document.getElementById('edit-name').value = p.name;
+      document.getElementById('edit-category').value = p.category;
+      document.getElementById('edit-price').value = p.price;
+      document.getElementById('edit-oldprice').value = p.old_price || '';
+      document.getElementById('edit-sizes').value = p.sizes || '';
+      document.getElementById('edit-agotado').checked = p.agotado;
+      document.getElementById('edit-error').textContent = '';
+      editOverlay.classList.add('open');
+    }
+
+    document.getElementById('edit-cancel').addEventListener('click', () => {
+      editOverlay.classList.remove('open');
+    });
+
+    editOverlay.addEventListener('click', (e) => {
+      if (e.target === editOverlay) editOverlay.classList.remove('open');
+    });
+
+    document.getElementById('edit-save').addEventListener('click', async () => {
+      const id = parseInt(document.getElementById('edit-id').value);
+      const name = document.getElementById('edit-name').value.trim();
+      const category = document.getElementById('edit-category').value;
+      const price = parseInt(document.getElementById('edit-price').value);
+      const old_price = document.getElementById('edit-oldprice').value ? parseInt(document.getElementById('edit-oldprice').value) : null;
+      const sizes = document.getElementById('edit-sizes').value.trim();
+      const agotado = document.getElementById('edit-agotado').checked;
+      const err = document.getElementById('edit-error');
+
+      if (!name) { err.textContent = 'El nombre es obligatorio'; return; }
+      if (!price || price <= 0) { err.textContent = 'Ingresá un precio válido'; return; }
+      err.textContent = '';
+
+      const btn = document.getElementById('edit-save');
+      btn.disabled = true;
+      btn.textContent = 'Guardando...';
+
+      try {
+        await apiUpdate(id, { name, category, price, old_price, sizes, agotado });
+        editOverlay.classList.remove('open');
+        toast('Producto actualizado');
+        await loadProducts();
+      } catch (e) {
+        err.textContent = 'Error: ' + e.message;
+        console.error(e);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Guardar';
+      }
+    });
+
+  })();
+  </script>
+</body>
+</html>
